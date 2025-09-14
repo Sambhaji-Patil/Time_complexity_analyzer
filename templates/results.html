@@ -1,0 +1,219 @@
+{% extends "base.html" %}
+
+{% block title %}Analysis Results - {{ super() }}{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <!-- Results Header -->
+    <div class="results-header mb-4">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h1 class="display-6 fw-bold text-primary">
+                    <i class="fas fa-chart-bar me-3"></i>Analysis Results
+                </h1>
+                <p class="lead text-muted mb-0">
+                    Complexity analysis powered by {{ analysis.service_used or 'AI' }}
+                </p>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+                <a href="{{ url_for('index') }}" class="btn btn-outline-primary">
+                    <i class="fas fa-arrow-left me-2"></i>New Analysis
+                </a>
+            </div>
+        </div>
+    </div>
+
+    {% if analysis.success %}
+    <!-- Complexity Overview -->
+    <div class="row mb-4">
+        <div class="col-md-6 mb-3">
+            <div class="complexity-card time-complexity">
+                <div class="card-header">
+                    <h3><i class="fas fa-clock me-2"></i>Time Complexity</h3>
+                </div>
+                <div class="card-body">
+                    <div class="complexity-value">{{ analysis.time_complexity }}</div>
+                    <div class="complexity-description">
+                        {{ complexity_info.time.description }}
+                    </div>
+                    <div class="efficiency-score">
+                        <span class="score-label">Efficiency Score:</span>
+                        <div class="score-bar">
+                            <div class="score-fill" style="width: {{ complexity_info.time.efficiency_score * 10 }}%"></div>
+                        </div>
+                        <span class="score-value">{{ complexity_info.time.efficiency_score }}/10</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6 mb-3">
+            <div class="complexity-card space-complexity">
+                <div class="card-header">
+                    <h3><i class="fas fa-memory me-2"></i>Space Complexity</h3>
+                </div>
+                <div class="card-body">
+                    <div class="complexity-value">{{ analysis.space_complexity }}</div>
+                    <div class="complexity-description">
+                        {{ complexity_info.space.description }}
+                    </div>
+                    <div class="efficiency-score">
+                        <span class="score-label">Efficiency Score:</span>
+                        <div class="score-bar">
+                            <div class="score-fill" style="width: {{ complexity_info.space.efficiency_score * 10 }}%"></div>
+                        </div>
+                        <span class="score-value">{{ complexity_info.space.efficiency_score }}/10</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Static Complexity Graph -->
+    {% if plot_image %}
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="graph-card">
+                <div class="card-header">
+                    <h3><i class="fas fa-chart-line me-2"></i>Time Complexity Visualization</h3>
+                </div>
+                <div class="card-body">
+                    <div class="text-center">
+                        <img src="data:image/png;base64,{{ plot_image }}" class="img-fluid" alt="Complexity Plot" style="max-height: 500px;">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Detailed Analysis -->
+    <div class="row mb-4">
+        <div class="col-lg-8 mb-3">
+            <div class="analysis-card">
+                <div class="card-header">
+                    <h3><i class="fas fa-magnifying-glass me-2"></i>Detailed Analysis</h3>
+                </div>
+                <div class="card-body">
+                    <div class="analysis-content">
+                        {{ analysis.explanation | replace('\n', '<br>') | safe }}
+                    </div>
+                    
+                    {% if analysis.complexity_breakdown %}
+                    <div class="complexity-breakdown mt-4">
+                        <h5>Complexity Breakdown</h5>
+                        <div class="breakdown-grid">
+                            <div class="breakdown-item">
+                                <span class="breakdown-label">Best Case:</span>
+                                <span class="breakdown-value">{{ analysis.complexity_breakdown.best_case }}</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span class="breakdown-label">Average Case:</span>
+                                <span class="breakdown-value">{{ analysis.complexity_breakdown.average_case }}</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span class="breakdown-label">Worst Case:</span>
+                                <span class="breakdown-value">{{ analysis.complexity_breakdown.worst_case }}</span>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-4">
+            <div class="optimization-card">
+                <div class="card-header">
+                    <h3><i class="fas fa-lightbulb me-2"></i>Optimization</h3>
+                </div>
+                <div class="card-body">
+                    <div class="optimization-content">
+                        {% if "optimal" in analysis.optimal_approach.lower() %}
+                            <div class="optimal-badge">
+                                <i class="fas fa-check-circle text-success"></i>
+                                <span>Already Optimal!</span>
+                            </div>
+                        {% else %}
+                            <div class="improvement-suggestion">
+                                <h6><i class="fas fa-rocket me-1"></i>Suggested Improvements:</h6>
+                            </div>
+                        {% endif %}
+                        
+                        <p class="optimization-text">
+                            {{ analysis.optimal_approach | replace('\n', '<br>') | safe }}
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Examples Card -->
+            <div class="examples-card mt-3">
+                <div class="card-header">
+                    <h5><i class="fas fa-list me-2"></i>Common Examples</h5>
+                </div>
+                <div class="card-body">
+                    <div class="examples-list">
+                        <h6>Time Complexity Examples:</h6>
+                        <ul class="example-list">
+                            {% for example in complexity_info.time.examples %}
+                            <li>{{ example }}</li>
+                            {% endfor %}
+                        </ul>
+                        
+                        <h6 class="mt-3">Space Complexity Examples:</h6>
+                        <ul class="example-list">
+                            {% for example in complexity_info.space.examples %}
+                            <li>{{ example }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Your Algorithm Code -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="code-card">
+                <div class="card-header">
+                    <h3><i class="fas fa-code me-2"></i>Your Algorithm</h3>
+                </div>
+                <div class="card-body">
+                    <div class="code-display">
+                        <pre><code class="language-python">{{ algorithm_code }}</code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% else %}
+    <!-- Error Display -->
+    <div class="row">
+        <div class="col-12">
+            <div class="alert alert-danger" role="alert">
+                <h4 class="alert-heading">
+                    <i class="fas fa-exclamation-triangle me-2"></i>Analysis Failed
+                </h4>
+                <p>{{ analysis.explanation }}</p>
+                <hr>
+                <p class="mb-0">
+                    <a href="{{ url_for('index') }}" class="btn btn-outline-danger">
+                        <i class="fas fa-arrow-left me-2"></i>Try Again
+                    </a>
+                </p>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<!-- Syntax highlighting -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+{% endblock %}

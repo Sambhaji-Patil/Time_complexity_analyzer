@@ -1,0 +1,11 @@
+Flask
+google-generativeai
+groq
+openai
+python-dotenv
+requests
+Werkzeug
+numpy
+pandas
+pydantic>=2.0
+matplotlib

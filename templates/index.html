@@ -1,0 +1,248 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="hero-section">
+    <div class="container">
+        <div class="row align-items-center min-vh-100">
+            <div class="col-lg-6">
+                <div class="hero-content">
+                    <h1 class="display-4 fw-bold text-primary mb-4">
+                        <i class="fas fa-chart-line me-3"></i>
+                        Algorithm Complexity Analyzer
+                    </h1>
+                    <p class="lead text-muted mb-4">
+                        Analyze your algorithms' time and space complexity with AI-powered insights. 
+                        Get visual graphs, optimization suggestions, and detailed explanations.
+                    </p>
+                    
+                    <div class="feature-list mb-4">
+                        <div class="feature-item">
+                            <i class="fas fa-robot text-primary me-2"></i>
+                            <span>AI-powered analysis with multiple LLM fallbacks</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-chart-bar text-primary me-2"></i>
+                            <span>Interactive complexity visualizations</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-lightbulb text-primary me-2"></i>
+                            <span>Optimization recommendations</span>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-primary btn-lg me-3" onclick="scrollToAnalyzer()">
+                        <i class="fas fa-play me-2"></i>Start Analysis
+                    </button>
+                    <a href="#about" class="btn btn-outline-primary btn-lg">
+                        <i class="fas fa-info-circle me-2"></i>Learn More
+                    </a>
+                </div>
+            </div>
+            
+            <div class="col-lg-6">
+                <div class="hero-image">
+                    <div class="complexity-preview">
+                        <div class="code-preview">
+                            <div class="code-header">
+                                <span class="code-title">Algorithm Example</span>
+                                <div class="code-dots">
+                                    <span></span><span></span><span></span>
+                                </div>
+                            </div>
+                            <pre class="code-content"><code>def binary_search(arr, target):
+    left, right = 0, len(arr) - 1
+    
+    while left <= right:
+        mid = (left + right) // 2
+        if arr[mid] == target:
+            return mid
+        elif arr[mid] < target:
+            left = mid + 1
+        else:
+            right = mid - 1
+    
+    return -1</code></pre>
+                        </div>
+                        
+                        <div class="complexity-badges mt-3">
+                            <span class="badge bg-success">Time: O(log n)</span>
+                            <span class="badge bg-info">Space: O(1)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Algorithm Analyzer Section -->
+<section id="analyzer" class="py-5 bg-light">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center mb-5">
+                <h2 class="display-5 fw-bold text-dark">Analyze Your Algorithm</h2>
+                <p class="lead text-muted">Paste your code below and get instant complexity analysis</p>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-12">
+                <div class="analyzer-card">
+                    <form id="analysisForm" method="POST" action="{{ url_for('analyze') }}">
+                        <div class="row">
+                            <div class="col-lg-8">
+                                <div class="code-input-section">
+                                    <div class="input-header">
+                                        <h5><i class="fas fa-code me-2"></i>Your Algorithm</h5>
+                                        <div class="language-selector">
+                                            <select class="form-select form-select-sm" id="languageSelect">
+                                                <option value="python" selected>Python</option>
+                                                <option value="javascript">JavaScript</option>
+                                                <option value="java">Java</option>
+                                                <option value="cpp">C++</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <textarea 
+                                        id="codeEditor" 
+                                        name="algorithm_code" 
+                                        class="form-control code-textarea"
+                                        placeholder="Paste your algorithm code here..."
+                                        rows="15"></textarea>
+                                </div>
+                            </div>
+                            
+                            <div class="col-lg-4">
+                                <div class="analysis-options">
+                                    <h5><i class="fas fa-cogs me-2"></i>Analysis Options</h5>
+                                    
+                                    <div class="option-group">
+                                        <label class="form-label">Algorithm Type</label>
+                                        <select class="form-select" name="algorithm_type">
+                                            <option value="general">General Algorithm</option>
+                                            <option value="sorting">Sorting Algorithm</option>
+                                            <option value="searching">Search Algorithm</option>
+                                            <option value="graph">Graph Algorithm</option>
+                                            <option value="dynamic">Dynamic Programming</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="option-group">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="includeOptimization" name="include_optimization" checked>
+                                            <label class="form-check-label" for="includeOptimization">
+                                                Include optimization suggestions
+                                            </label>
+                                        </div>
+                                        
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="showGraph" name="show_graph" checked>
+                                            <label class="form-check-label" for="showGraph">
+                                                Generate complexity graphs
+                                            </label>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="analyze-button-container">
+                                        <button type="submit" class="btn btn-primary btn-lg w-100" id="analyzeBtn">
+                                            <i class="fas fa-search me-2"></i>
+                                            <span class="btn-text">Analyze Complexity</span>
+                                            <div class="spinner-border spinner-border-sm ms-2 d-none" role="status">
+                                                <span class="visually-hidden">Loading...</span>
+                                            </div>
+                                        </button>
+                                    </div>
+                                    
+                                    <div class="llm-status mt-3">
+                                        <small class="text-muted">
+                                            <i class="fas fa-info-circle me-1"></i>
+                                            Using AI fallback: Gemini → Groq → OpenAI
+                                        </small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- About Section -->
+<section id="about" class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center mb-5">
+                <h2 class="display-5 fw-bold">How It Works</h2>
+                <p class="lead text-muted">Advanced AI analysis with beautiful visualizations</p>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="feature-card text-center">
+                    <div class="feature-icon">
+                        <i class="fas fa-upload"></i>
+                    </div>
+                    <h4>1. Submit Your Code</h4>
+                    <p>Paste your algorithm in any supported programming language</p>
+                </div>
+            </div>
+            
+            <div class="col-md-4 mb-4">
+                <div class="feature-card text-center">
+                    <div class="feature-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h4>2. AI Analysis</h4>
+                    <p>Our LLM system analyzes complexity with intelligent fallback support</p>
+                </div>
+            </div>
+            
+            <div class="col-md-4 mb-4">
+                <div class="feature-card text-center">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h4>3. Visual Results</h4>
+                    <p>Get detailed analysis with interactive graphs and optimization tips</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row mt-5">
+            <div class="col-lg-6">
+                <h3><i class="fas fa-shield-alt text-primary me-2"></i>Reliable AI Fallback</h3>
+                <p>Our system uses a smart fallback mechanism:</p>
+                <ul class="feature-list">
+                    <li><strong>Primary:</strong> Google Gemini for fast, accurate analysis</li>
+                    <li><strong>Backup:</strong> Groq for high-performance processing</li>
+                    <li><strong>Final:</strong> OpenAI GPT for comprehensive coverage</li>
+                </ul>
+            </div>
+            
+            <div class="col-lg-6">
+                <h3><i class="fas fa-rocket text-primary me-2"></i>Advanced Features</h3>
+                <ul class="feature-list">
+                    <li>Real-time complexity visualization</li>
+                    <li>Best/average/worst case analysis</li>
+                    <li>Algorithm optimization suggestions</li>
+                    <li>Interactive complexity comparisons</li>
+                    <li>Support for multiple programming languages</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function scrollToAnalyzer() {
+    document.getElementById('analyzer').scrollIntoView({ 
+        behavior: 'smooth' 
+    });
+}
+</script>
+{% endblock %}
