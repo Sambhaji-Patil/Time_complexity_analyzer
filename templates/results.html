@@ -5,13 +5,13 @@
 {% block content %}
 <div class="container mt-4">
     <!-- Results Header -->
-    <div class="results-header mb-4">
+    <div class="results-header mb-4 fade-in">
         <div class="row align-items-center">
             <div class="col-lg-8">
-                <h1 class="display-6 fw-bold text-primary">
+                <h1 class="display-6 fw-bold">
                     <i class="fas fa-chart-bar me-3"></i>Analysis Results
                 </h1>
-                <p class="lead text-muted mb-0">
+                <p class="lead mb-0">
                     Complexity analysis powered by {{ analysis.service_used or 'AI' }}
                 </p>
             </div>
@@ -27,7 +27,7 @@
     <!-- Complexity Overview -->
     <div class="row mb-4">
         <div class="col-md-6 mb-3">
-            <div class="complexity-card time-complexity">
+            <div class="complexity-card time-complexity slide-up">
                 <div class="card-header">
                     <h3><i class="fas fa-clock me-2"></i>Time Complexity</h3>
                 </div>
@@ -48,7 +48,7 @@
         </div>
         
         <div class="col-md-6 mb-3">
-            <div class="complexity-card space-complexity">
+            <div class="complexity-card space-complexity slide-up" style="animation-delay: 0.1s;">
                 <div class="card-header">
                     <h3><i class="fas fa-memory me-2"></i>Space Complexity</h3>
                 </div>
@@ -73,13 +73,13 @@
     {% if plot_image %}
     <div class="row mb-4">
         <div class="col-12">
-            <div class="graph-card">
+            <div class="graph-card slide-up" style="animation-delay: 0.2s;">
                 <div class="card-header">
                     <h3><i class="fas fa-chart-line me-2"></i>Time Complexity Visualization</h3>
                 </div>
                 <div class="card-body">
                     <div class="text-center">
-                        <img src="data:image/png;base64,{{ plot_image }}" class="img-fluid" alt="Complexity Plot" style="max-height: 500px;">
+                        <img src="data:image/png;base64,{{ plot_image }}" class="img-fluid" alt="Complexity Plot" style="max-height: 500px; border-radius: var(--radius);">
                     </div>
                 </div>
             </div>
@@ -90,18 +90,26 @@
     <!-- Detailed Analysis -->
     <div class="row mb-4">
         <div class="col-lg-8 mb-3">
-            <div class="analysis-card">
+            <div class="analysis-card slide-up" style="animation-delay: 0.3s;">
                 <div class="card-header">
                     <h3><i class="fas fa-magnifying-glass me-2"></i>Detailed Analysis</h3>
                 </div>
                 <div class="card-body">
+                    <!-- Enhanced LLM text presentation with proper formatting -->
                     <div class="analysis-content">
-                        {{ analysis.explanation | replace('\n', '<br>') | safe }}
+                        {% set analysis_text = analysis.explanation | replace('\n\n', '</p><p>') | replace('\n', '<br>') %}
+                        {% if '**' in analysis_text %}
+                            {% set analysis_text = analysis_text | replace('**', '<strong>', 1) | replace('**', '</strong>', 1) %}
+                        {% endif %}
+                        {% if '`' in analysis_text %}
+                            {% set analysis_text = analysis_text | replace('`', '<code>', 1) | replace('`', '</code>', 1) %}
+                        {% endif %}
+                        <p>{{ analysis_text | safe }}</p>
                     </div>
                     
                     {% if analysis.complexity_breakdown %}
-                    <div class="complexity-breakdown mt-4">
-                        <h5>Complexity Breakdown</h5>
+                    <div class="complexity-breakdown">
+                        <h5><i class="fas fa-list-ul me-2"></i>Complexity Breakdown</h5>
                         <div class="breakdown-grid">
                             <div class="breakdown-item">
                                 <span class="breakdown-label">Best Case:</span>
@@ -123,7 +131,7 @@
         </div>
         
         <div class="col-lg-4">
-            <div class="optimization-card">
+            <div class="optimization-card slide-up" style="animation-delay: 0.4s;">
                 <div class="card-header">
                     <h3><i class="fas fa-lightbulb me-2"></i>Optimization</h3>
                 </div>
@@ -131,7 +139,7 @@
                     <div class="optimization-content">
                         {% if "optimal" in analysis.optimal_approach.lower() %}
                             <div class="optimal-badge">
-                                <i class="fas fa-check-circle text-success"></i>
+                                <i class="fas fa-check-circle"></i>
                                 <span>Already Optimal!</span>
                             </div>
                         {% else %}
@@ -140,15 +148,23 @@
                             </div>
                         {% endif %}
                         
-                        <p class="optimization-text">
-                            {{ analysis.optimal_approach | replace('\n', '<br>') | safe }}
-                        </p>
+                        <!-- Enhanced optimization text formatting -->
+                        <div class="optimization-text">
+                            {% set opt_text = analysis.optimal_approach | replace('\n\n', '</p><p>') | replace('\n', '<br>') %}
+                            {% if '**' in opt_text %}
+                                {% set opt_text = opt_text | replace('**', '<strong>', 1) | replace('**', '</strong>', 1) %}
+                            {% endif %}
+                            {% if '`' in opt_text %}
+                                {% set opt_text = opt_text | replace('`', '<code>', 1) | replace('`', '</code>', 1) %}
+                            {% endif %}
+                            <p>{{ opt_text | safe }}</p>
+                        </div>
                     </div>
                 </div>
             </div>
             
             <!-- Examples Card -->
-            <div class="examples-card mt-3">
+            <div class="examples-card mt-3 slide-up" style="animation-delay: 0.5s;">
                 <div class="card-header">
                     <h5><i class="fas fa-list me-2"></i>Common Examples</h5>
                 </div>
@@ -176,11 +192,11 @@
     <!-- Your Algorithm Code -->
     <div class="row mb-4">
         <div class="col-12">
-            <div class="code-card">
+            <div class="code-card slide-up" style="animation-delay: 0.6s;">
                 <div class="card-header">
                     <h3><i class="fas fa-code me-2"></i>Your Algorithm</h3>
                 </div>
-                <div class="card-body">
+                <div class="card-body p-0">
                     <div class="code-display">
                         <pre><code class="language-python">{{ algorithm_code }}</code></pre>
                     </div>
@@ -193,7 +209,7 @@
     <!-- Error Display -->
     <div class="row">
         <div class="col-12">
-            <div class="alert alert-danger" role="alert">
+            <div class="alert alert-danger fade-in" role="alert">
                 <h4 class="alert-heading">
                     <i class="fas fa-exclamation-triangle me-2"></i>Analysis Failed
                 </h4>
@@ -212,8 +228,39 @@
 {% endblock %}
 
 {% block extra_js %}
+<!-- Added Google Fonts for enhanced typography -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Open+Sans:wght@400;600;700&family=Fira+Code:wght@400;500;700&display=swap" rel="stylesheet">
+
 <!-- Syntax highlighting -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Animate score bars
+    const scoreFills = document.querySelectorAll('.score-fill');
+    scoreFills.forEach(fill => {
+        const width = fill.style.width;
+        fill.style.width = '0%';
+        setTimeout(() => {
+            fill.style.width = width;
+        }, 500);
+    });
+    
+    // Add hover effects to cards
+    const cards = document.querySelectorAll('.complexity-card, .analysis-card, .optimization-card');
+    cards.forEach(card => {
+        card.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-4px)';
+        });
+        
+        card.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0)';
+        });
+    });
+});
+</script>
 {% endblock %}

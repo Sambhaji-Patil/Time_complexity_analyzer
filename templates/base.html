@@ -35,7 +35,7 @@
     <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
         <div class="container">
             <a class="navbar-brand fw-bold" href="{{ url_for('index') }}">
-                <i class="fas fa-calculator me-2"></i>
+                <img src="../static/favicon.svg" alt="">
                 Algorithm Analyzer
             </a>
             
@@ -78,31 +78,6 @@
         
         {% block content %}{% endblock %}
     </main>
-
-    <!-- Footer -->
-    <footer class="bg-dark text-light py-4 mt-5">
-        <div class="container text-center">
-            <div class="row">
-                <div class="col-md-6">
-                    <h5>Algorithm Complexity Analyzer</h5>
-                    <p class="text-muted">Analyze your algorithms with AI-powered insights</p>
-                </div>
-                <div class="col-md-6">
-                    <h5>Features</h5>
-                    <ul class="list-unstyled text-muted">
-                        <li><i class="fas fa-chart-line me-1"></i> Visual complexity graphs</li>
-                        <li><i class="fas fa-robot me-1"></i> AI-powered analysis</li>
-                        <li><i class="fas fa-lightbulb me-1"></i> Optimization suggestions</li>
-                    </ul>
-                </div>
-            </div>
-            <hr class="my-3">
-            <p class="text-muted mb-0">
-                <i class="fas fa-code me-1"></i>
-                Built with Flask, Plotly, and modern LLM APIs
-            </p>
-        </div>
-    </footer>
 
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>

@@ -47,10 +47,10 @@ Algorithm Code:
 
 Please provide your analysis in the following JSON format (return ONLY the JSON, no other text):
 {{
-    "time_complexity": "O(n) or O(log n) etc - just the big O notation",
-    "space_complexity": "O(1) or O(n) etc - just the big O notation", 
+    "time_complexity": "O(1)/ O(log n)/ O(n)/ O(n log n)/ O(n²)/ O(n³)/ O(2ⁿ) - just the big O notation, it should be from these 7 only",
+    "space_complexity": "O(1)/O(n)... etc - just the big O notation", 
     "explanation": "Detailed explanation of why this complexity, explaining loops, recursion, data structures used",
-    "optimal_approach": "Description of the most optimal approach for this problem if the current solution is not optimal, or 'This is already optimal' if it is",
+    "optimal_approach": "Description of the most optimal approach for this problem if the current solution is not optimal that could decrease the time complexity or space complexity, or 'This is already optimal' if it is",
     "complexity_breakdown": {{
         "best_case": "Best case time complexity",
         "average_case": "Average case time complexity", 
