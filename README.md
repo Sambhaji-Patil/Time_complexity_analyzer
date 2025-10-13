@@ -146,10 +146,6 @@ TC_SC/
    - Ensure JavaScript is enabled
    - Check browser console for errors
 
-### Logs
-
-The app provides detailed logging. Check the console output for debugging information.
-
 ## Contributing
 
 1. Fork the repository
@@ -157,17 +153,6 @@ The app provides detailed logging. Check the console output for debugging inform
 3. Make your changes
 4. Test thoroughly
 5. Submit a pull request
-
-## License
-
-MIT License - see LICENSE file for details
-
-## Support
-
-For issues and questions:
-- Check the troubleshooting section
-- Review logs for error details
-- Create an issue on GitHub
 
 ## Technical Details
 
@@ -180,11 +165,5 @@ For issues and questions:
 - Interactive Plotly graphs
 - Complexity curve comparisons
 - Responsive design
-
-### Security
-- Input sanitization
-- Code validation
-- XSS protection
-- Safe execution environment
 
 Enjoy analyzing your algorithms! 🚀
